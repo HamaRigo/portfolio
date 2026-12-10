@@ -265,7 +265,7 @@ section{ padding:112px 0; }
 
 /* ---- Live preview ---- */
 .live-frame{ position:relative; aspect-ratio:16/10; overflow:hidden; background:var(--surface-2); }
-.live-frame iframe{ position:absolute; top:0; left:0; width:1280px; height:800px; border:0; transform-origin:0 0; pointer-events:none; }
+.live-frame iframe{ position:absolute; top:0; left:0; width:1280px; height:800px; border:0; max-width:none; transform-origin:0 0; pointer-events:none; }
 .live-frame.interact iframe{ pointer-events:auto; }
 .live-frame .shield{
   position:absolute; inset:auto 12px 12px auto; z-index:2;
@@ -406,7 +406,7 @@ section{ padding:112px 0; }
 .cards{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:20px; }
 .card{ display:flex; flex-direction:column; border-radius:var(--radius-lg); border:1px solid var(--line); background:var(--surface); overflow:hidden; }
 .card .thumb{ aspect-ratio:16/10; position:relative; overflow:hidden; background:var(--surface-2); border-bottom:1px solid var(--line); }
-.card .thumb iframe{ position:absolute; top:0; left:0; width:1280px; height:800px; border:0; transform-origin:0 0; pointer-events:none; }
+.card .thumb iframe{ position:absolute; top:0; left:0; width:1280px; height:800px; border:0; max-width:none; transform-origin:0 0; pointer-events:none; }
 .card .thumb .art{ position:absolute; inset:0; display:grid; place-items:center; }
 .card-body{ padding:22px; display:flex; flex-direction:column; gap:10px; flex:1; }
 .card-body h3{ font-size:1.3rem; }
