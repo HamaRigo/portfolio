@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mohamed Bouallagui — Software Engineer</title>
-<meta name="description" content="Mohamed Bouallagui, software engineer in Doha. A one-page summary with live projects and demos.">
+<meta name="description" content="Mohamed Bouallagui, backend and full stack engineer in Doha. A one-page summary with live projects and demos.">
 <meta name="theme-color" content="#F1F2F4">
 <script>
   (function(){try{var t=localStorage.getItem('mb-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();
@@ -15,10 +15,7 @@
 <link rel="stylesheet" href="assets/site.css">
 <style>
   /* Thumbnails for projects that have an in-page demo instead of a live site */
-  .art-cup{ background:#6e8c61; color:#fff; display:flex !important; align-items:center; justify-content:center; gap:22px; }
-  .art-cup svg{ width:72px; height:72px; }
-  .art-cup b{ display:block; font-size:1.6rem; letter-spacing:-.02em; }
-  .art-cup span{ font-family:var(--font-ar); font-size:1.05rem; opacity:.9; }
+  .screen iframe{ width:100%; height:100%; border:0; display:block; }
   .art-fraud{ padding:26px; display:flex !important; flex-direction:column; justify-content:center; background:linear-gradient(160deg, var(--surface-2), var(--surface)); }
   .art-fraud .meter{ margin-top:30px; }
   .hero-short .hero-grid{ align-items:center; }
@@ -64,10 +61,10 @@
     <div>
       <div class="who reveal" style="--i:0">
         <img src="assets/me.png" alt="Portrait of Mohamed Bouallagui" width="52" height="52">
-        <div><strong>Mohamed Bouallagui</strong><span><i class="dot" aria-hidden="true"></i>Software engineer in Doha, available now</span></div>
+        <div><strong>Mohamed Bouallagui</strong><span><i class="dot" aria-hidden="true"></i>Backend and full stack engineer in Doha, available now</span></div>
       </div>
       <h1 class="reveal" style="--i:1">Backends that stay up when parts of them don’t.</h1>
-      <p class="lede reveal" style="--i:2">Full-stack engineer with five years in fintech, banking and marketplaces: event-driven backends, secure identity and payments. Transferable residence permit.</p>
+      <p class="lede reveal" style="--i:2">Backend and full stack engineer for fintech, banking and marketplaces: event-driven microservices, secure identity, payments and LLM integration. Transferable residence permit, available immediately.</p>
       <div class="cta-row reveal" style="--i:3">
         <a class="btn primary" href="#work">See projects</a>
         <a class="btn" href="mailto:mohamed.bouallagui001@gmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg>Email me</a>
@@ -100,7 +97,7 @@
   <div class="wrap">
     <div class="sec-head">
       <h2>Selected projects</h2>
-      <p>Live sites are shown as they run today. The two newest projects are private, so they open as in-browser demos. <a href="index.html#work">Full write-ups are on the main page.</a></p>
+      <p>Live sites are shown as they run today. AI Factory is private, so it opens with its architecture and an in-browser demo. <a href="index.html#work">Full write-ups are on the main page.</a></p>
     </div>
     <div class="cards">
       <article class="card">
@@ -114,12 +111,12 @@
       </article>
 
       <article class="card">
-        <div class="thumb"><div class="art art-cup" aria-hidden="true"><svg><use href="#i-cup"/></svg><div><b>Cup &amp; Go</b><span>اطلب واستلم</span></div></div></div>
+        <div class="thumb"><iframe src="https://cup-and-go-demo.vercel.app/" title="Cup and Go website, live" loading="lazy" referrerpolicy="no-referrer" tabindex="-1"></iframe></div>
         <div class="card-body">
-          <div class="p-meta" style="margin:0"><span class="badge new">New</span><span class="badge">In progress</span></div>
+          <div class="p-meta" style="margin:0"><span class="badge new">New</span><span class="badge live">Live demo</span></div>
           <h3>Cup &amp; Go</h3>
-          <p>Café ordering app in English and Arabic: React Native app, React website with a barista board, and a Fastify API with curbside check-in and rewards.</p>
-          <div class="p-links"><button class="btn sm primary" type="button" data-open-demo="dlg-cup">Try the app</button><span class="private-note"><svg aria-hidden="true"><use href="#i-lock"/></svg>Private</span></div>
+          <p>Café ordering app in Arabic and English: React Native app, website with a barista board, and a Fastify API with curbside check-in and loyalty stamps.</p>
+          <div class="p-links"><button class="btn sm primary" type="button" data-open-demo="dlg-cup">Try the app</button><a class="btn sm" href="https://cup-and-go-demo.vercel.app/" target="_blank" rel="noopener">Website <svg aria-hidden="true"><use href="#i-ext"/></svg></a></div>
         </div>
       </article>
 
@@ -128,7 +125,7 @@
         <div class="card-body">
           <div class="p-meta" style="margin:0"><span class="badge live">Live</span></div>
           <h3>Grocery Marketplace</h3>
-          <p>Multi-vendor delivery with a transactional outbox on Redis Streams, Stripe vendor subscriptions and live rider tracking.</p>
+          <p>Multi-vendor delivery built solo: 13 modules and 80+ endpoints, a checkout saga, an outbox on Redis Streams and live rider tracking.</p>
           <div class="p-links"><a class="btn sm primary" href="https://bakala-shop.vercel.app/" target="_blank" rel="noopener">Open site <svg aria-hidden="true"><use href="#i-ext"/></svg></a><a class="btn sm" href="https://github.com/HamaRigo/Grocery-marketplace" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-gh"/></svg>Code</a></div>
         </div>
       </article>
@@ -138,7 +135,7 @@
         <div class="card-body">
           <div class="p-meta" style="margin:0"><span class="badge live">Live</span></div>
           <h3>Rigoo Marine</h3>
-          <p>Bilingual marine-services platform for a Qatar company: 12 Spring Boot services, Stripe Checkout and five role-based dashboards.</p>
+          <p>Bilingual platform for a Qatar marine-services company: 12 Spring Boot services, 240+ endpoints and 18 containers on Oracle Cloud, built alone.</p>
           <div class="p-links"><a class="btn sm primary" href="https://rigoomarine.com" target="_blank" rel="noopener">rigoomarine.com <svg aria-hidden="true"><use href="#i-ext"/></svg></a><a class="btn sm" href="https://github.com/HamaRigo/rigoo-marine" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-gh"/></svg>Code</a></div>
         </div>
       </article>
@@ -161,7 +158,7 @@
         <div class="card-body">
           <div class="p-meta" style="margin:0"><span class="badge live">Live</span></div>
           <h3>Rashfa Cafe QR menu</h3>
-          <p>Bilingual Arabic and English menu that guests open from a QR code. One self-contained file, no dependencies.</p>
+          <p>Bilingual Arabic and English menu that guests open from a QR code. One self-contained file with a reproducible Python build.</p>
           <div class="p-links"><a class="btn sm primary" href="https://hamarigo.github.io/rashfa-cafe-restaurent-menu/" target="_blank" rel="noopener">Open menu <svg aria-hidden="true"><use href="#i-ext"/></svg></a><a class="btn sm" href="https://github.com/HamaRigo/rashfa-cafe-restaurent-menu" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-gh"/></svg>Code</a></div>
         </div>
       </article>
@@ -171,12 +168,12 @@
 
 <section id="experience">
   <div class="wrap">
-    <div class="sec-head"><h2>Experience</h2><p>Engineering degree from ESPRIT (2025), AWS Certified Developer Associate, Oracle Java SE 8. Arabic native, English and French C1.</p></div>
+    <div class="sec-head"><h2>Experience</h2><p>Engineering degree from ESPRIT (2020 – 2024), AWS Certified Developer Associate, Oracle Java SE 8. Arabic native, English and French C1.</p></div>
     <div class="jobs-compact timeline">
-      <article class="job"><time>Aug 2025 – Mar 2026</time><div><h3>Full Stack Engineering Consultant</h3><p class="org" style="margin-bottom:8px">Rigoo Marine, Doha</p><p class="muted">Sole engineer on a 12-service Spring Cloud platform with JWT security, rate limiting, tracing and Stripe.</p></div></article>
-      <article class="job"><time>Sep 2024 – Feb 2025</time><div><h3>Full Stack Engineer</h3><p class="org" style="margin-bottom:8px">Arab Tunisian Bank</p><p class="muted">Kafka-driven Spring Cloud platform with Keycloak SSO, multilingual OCR and fraud scoring.</p></div></article>
-      <article class="job"><time>Nov 2021 – Feb 2023</time><div><h3>Full Stack Developer</h3><p class="org" style="margin-bottom:8px">International Systems Engineering, Tunis</p><p class="muted">1,000+ req/s APIs, deployments cut from 48 hours to 15 minutes, OAuth2 SSO for 500+ users.</p></div></article>
-      <article class="job"><time>2018 – 2021</time><div><h3>Telecom and Software Support</h3><p class="org" style="margin-bottom:8px">Orange LTE, FIRSTCOM and others</p><p class="muted">LTE/4G deployment teams, IoT integration and incident support with Python automation under SLA.</p></div></article>
+      <article class="job"><time>Aug 2025 – Present</time><div><h3>Independent Full Stack Engineering Consultant</h3><p class="org" style="margin-bottom:8px">Doha, Qatar</p><p class="muted">Sole engineer on Rigoo Marine’s 12-service platform; built Cup &amp; Go, Grocery Marketplace and AI Factory.</p></div></article>
+      <article class="job"><time>Sep 2024 – Feb 2025</time><div><h3>Full Stack Engineer</h3><p class="org" style="margin-bottom:8px">Arab Tunisian Bank</p><p class="muted">9-module Kafka-driven Spring Cloud platform with Keycloak SSO, a credit simulator, multilingual OCR and fraud screening.</p></div></article>
+      <article class="job"><time>Nov 2021 – Sep 2024</time><div><h3>Full Stack Developer</h3><p class="org" style="margin-bottom:8px">International Systems Engineering, Tunis</p><p class="muted">1,000+ req/s APIs, deployments cut from 48 hours to 15 minutes, OAuth2 SSO for 500+ users.</p></div></article>
+      <article class="job"><time>2018 – 2021</time><div><h3>Telecom and Software Support</h3><p class="org" style="margin-bottom:8px">Orange LTE, FIRSTCOM and others</p><p class="muted">Led LTE/4G field deployment teams and automated incident troubleshooting in Python under SLA.</p></div></article>
     </div>
   </div>
 </section>
@@ -191,7 +188,7 @@
     <dl class="contact-grid">
       <div><dt>Phone</dt><dd><a href="tel:+97477704703">+974 7770 4703</a></dd></div>
       <div><dt>Location</dt><dd>Doha, Qatar</dd></div>
-      <div><dt>Visa</dt><dd>Transferable residence permit</dd></div>
+      <div><dt>Visa</dt><dd>Transferable residence permit, available immediately</dd></div>
       <div><dt>Elsewhere</dt><dd><a href="https://linkedin.com/in/mohamed-bouallagui-mb" target="_blank" rel="noopener">LinkedIn</a>, <a href="https://github.com/HamaRigo" target="_blank" rel="noopener">GitHub</a></dd></div>
     </dl>
   </div>
@@ -249,11 +246,11 @@
   </div>
 </dialog>
 
-<dialog class="demo-dialog" id="dlg-cup" aria-label="Cup and Go app demo" style="width:min(420px, calc(100% - 24px))">
+<dialog class="demo-dialog" id="dlg-cup" aria-label="Cup and Go app, live" style="width:min(420px, calc(100% - 24px))">
   <div class="demo">
     <div class="demo-bar"><span class="title">Cup &amp; Go customer app</span><button class="x" type="button" data-close aria-label="Close demo"><svg width="16" height="16"><use href="#i-x"/></svg></button></div>
-    <div class="cup-stage" data-demo="cup"><div class="phone"><div class="screen"></div></div></div>
-    <div class="demo-foot"><span class="note">Order a drink, wait for “Ready”, then check in. Try Arabic too.</span></div>
+    <div class="cup-stage"><div class="phone"><div class="screen"><iframe src="https://cup-and-go-demo.vercel.app/app" title="Cup and Go mobile app, live web build" loading="lazy" referrerpolicy="no-referrer"></iframe></div></div></div>
+    <div class="demo-foot"><span class="note">The real app’s web build, running live.</span><a class="btn sm" href="https://cup-and-go-demo.vercel.app/app" target="_blank" rel="noopener">Full screen</a></div>
   </div>
 </dialog>
 
