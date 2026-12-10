@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mohamed Bouallagui — Software Engineer</title>
-<meta name="description" content="Mohamed Bouallagui, software engineer in Doha. Backend, microservices and event-driven systems for fintech and marketplaces, with live project demos.">
+<meta name="description" content="Mohamed Bouallagui, backend and full stack engineer in Doha. Fintech, distributed systems and LLM integration, with live project demos.">
 <meta name="theme-color" content="#F1F2F4">
 <script>
   (function(){try{var t=localStorage.getItem('mb-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();
@@ -13,6 +13,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
+<style>
+  /* Live Cup & Go app inside the phone frame */
+  .screen iframe{ width:100%; height:100%; border:0; display:block; }
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -54,10 +58,10 @@
     <div>
       <div class="who reveal" style="--i:0">
         <img src="assets/me.png" alt="Portrait of Mohamed Bouallagui" width="52" height="52">
-        <div><strong>Mohamed Bouallagui</strong><span><i class="dot" aria-hidden="true"></i>Software engineer in Doha, available now</span></div>
+        <div><strong>Mohamed Bouallagui</strong><span><i class="dot" aria-hidden="true"></i>Backend and full stack engineer in Doha, available now</span></div>
       </div>
       <h1 class="reveal" style="--i:1">Backends that stay up when parts of them don’t.</h1>
-      <p class="lede reveal" style="--i:2">I design and ship event-driven platforms for fintech and marketplaces: microservices, secure identity, payments and the plumbing that keeps data from getting lost. Five years of shipping, most recently as the only engineer on a 12-service platform for a Qatar company.</p>
+      <p class="lede reveal" style="--i:2">I build secure, event-driven systems for fintech, banking and marketplaces in the MENA region: Spring Boot and Node.js microservices on Kafka and Redis Streams, Keycloak identity, Stripe payments, and LLMs wired into products through my own AI gateway. Most recently the only engineer on a live 12-service platform for a Qatar company.</p>
       <div class="cta-row reveal" style="--i:3">
         <a class="btn primary" href="#work">See projects and demos</a>
         <a class="btn" href="mailto:mohamed.bouallagui001@gmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg>Email me</a>
@@ -66,7 +70,7 @@
         <div><dt>5+ years</dt><dd>building and running production software</dd></div>
         <div><dt>12 services</dt><dd>shipped alone for Rigoo Marine</dd></div>
         <div><dt>1,000+ req/s</dt><dd>API throughput after tuning</dd></div>
-        <div><dt>48 h to 15 min</dt><dd>release time after CI/CD rebuild</dd></div>
+        <div><dt>240+ endpoints</dt><dd>across Rigoo Marine’s services</dd></div>
       </dl>
     </div>
 
@@ -103,15 +107,14 @@
           <h3>AI Factory: router, CRM and private knowledge base</h3>
           <p class="what">A self-hosted platform for building AI apps for clients. One router spreads requests across many provider accounts and charges every token to a client project; a CRM tracks those projects and their budgets; a knowledge base answers questions over private documents.</p>
           <ul class="p-points">
-            <li>OpenAI-compatible endpoint with weighted balancing across keys for Anthropic, OpenAI, Gemini, DeepSeek and local Ollama, plus failover with cooldowns on 429 and 5xx</li>
-            <li>Model aliases (fast, smart, creative, local), SSE streaming, conversation compression and a global daily token cap</li>
-            <li>CRM with clients, projects, monthly budgets and a month-end spend projection; Next.js dashboard that never exposes the admin key to the browser</li>
-            <li>Knowledge base with per-field AES-256-GCM encryption, a local-only private mode, PII scrubbing and an HMAC-chained audit log that detects tampering</li>
-            <li>Docker Compose with n8n workflows, encrypted nightly backups and CI on GitHub Actions</li>
+            <li>OpenAI-compatible gateway with weighted and least-used routing across Anthropic Claude, OpenAI, Gemini, DeepSeek and local Ollama accounts, plus failover with cooldowns on 429 and 5xx</li>
+            <li>Every token charged to a client project, with per-model cost estimates, monthly budgets, over-budget alerts and month-end projections in a Next.js and Tailwind dashboard</li>
+                        <li>Private RAG knowledge base with per-field AES-256-GCM encryption (HKDF-derived, rotatable keys), PII redaction before text reaches a model, a local-only mode and an HMAC-chained audit log</li>
+            <li>n8n agent workflows on the gateway; runs as 6 Docker services with GitHub Actions CI and encrypted nightly backups with restore checks</li>
           </ul>
           <div class="flow" aria-label="Request flow"><span>App</span><span>AI Router</span><span>Key pool</span><span>Provider</span><span>Usage per project</span></div>
-          <ul class="stack"><li>Node.js</li><li>Next.js</li><li>PostgreSQL</li><li>SQLite</li><li>Ollama</li><li>n8n</li><li>Docker</li></ul>
-          <p class="private-note"><svg aria-hidden="true"><use href="#i-lock"/></svg>Private repository. Code walkthrough on request.</p>
+          <ul class="stack"><li>Node.js</li><li>Next.js</li><li>Tailwind</li><li>PostgreSQL</li><li>SQLite</li><li>Ollama</li><li>n8n</li><li>Docker</li></ul>
+          <p class="private-note"><svg aria-hidden="true"><use href="#i-lock"/></svg>Private repository, available on request.</p>
         </div>
 
         <div class="tabbed">
@@ -162,24 +165,38 @@
       <!-- Cup & Go (new) -->
       <article class="project" id="cup-and-go">
         <div class="p-info">
-          <div class="p-meta"><span class="badge new">New</span><span class="badge">2026, in progress</span></div>
+          <div class="p-meta"><span class="badge new">New</span><span class="badge live">Live demo</span><span class="badge">2026</span></div>
           <h3>Cup &amp; Go: café ordering app</h3>
-          <p class="what">Ordering, pickup and rewards for a specialty café in Qatar, in English and Arabic. A mobile app for customers and a website with a staff area, both running on one backend.</p>
+          <p class="what">An iPhone and Android app plus a website for a specialty café in Qatar, in Arabic and English, on one shared API. Customers order ahead and the coffee is brought to their car.</p>
           <ul class="p-points">
             <li>Mobile app (Expo, React Native): menu search, drink customiser, bag, checkout, live order status, “I have arrived” curbside check-in, re-order and rewards</li>
-            <li>Fastify and TypeScript API with server-side pricing, promo codes, a checkout that is safe to retry, stamps and points, and account deletion</li>
+            <li>Fastify and TypeScript API with server-side pricing, promo codes, an idempotent checkout that is safe to retry, and a stamps-and-points loyalty program</li>
             <li>React website with a searchable menu and a staff area: a live order board for baristas, plus menu, price and discount editing for admins</li>
-            <li>24 API tests, Playwright browser tests and a CI pipeline that lints, type-checks, tests and builds on every push</li>
+            <li>API tests plus Playwright end-to-end tests for the website, staff screens and app web build, run with lint, type checks and builds in GitHub Actions on every push</li>
           </ul>
           <div class="flow" aria-label="System layout"><span>Expo app</span><span>React site</span><span>Fastify API</span><span>PostgreSQL</span></div>
-          <ul class="stack"><li>React Native</li><li>Expo</li><li>React</li><li>Vite</li><li>Fastify</li><li>TypeScript</li><li>PostgreSQL</li><li>Playwright</li></ul>
-          <p class="private-note"><svg aria-hidden="true"><use href="#i-lock"/></svg>Private repository, launching soon.</p>
+          <ul class="stack"><li>React Native</li><li>Expo</li><li>React</li><li>Vite</li><li>Fastify</li><li>TypeScript</li><li>PostgreSQL</li><li>Redis</li><li>Playwright</li></ul>
+          <div class="p-links">
+            <a class="btn sm primary" href="https://cup-and-go-demo.vercel.app/app" target="_blank" rel="noopener">Open the app <svg aria-hidden="true"><use href="#i-ext"/></svg></a>
+            <a class="btn sm" href="https://cup-and-go-demo.vercel.app/" target="_blank" rel="noopener">Open the website</a>
+          </div>
         </div>
 
-        <div class="demo">
-          <div class="demo-bar"><span class="title">Customer app</span><span class="tag">Tap through it</span></div>
-          <div class="cup-stage" data-demo="cup"><div class="phone"><div class="screen"></div></div></div>
-          <div class="demo-foot"><span class="note">Order a drink, wait for “Ready”, then check in. Switch to Arabic to see the RTL layout.</span></div>
+        <div class="tabbed">
+          <div class="tabs" role="tablist" aria-label="Cup and Go views">
+            <button class="tab" role="tab" data-tab="app" aria-selected="true">Mobile app</button>
+            <button class="tab" role="tab" data-tab="web" aria-selected="false">Website</button>
+          </div>
+          <div data-panel="app" class="demo">
+            <div class="demo-bar"><span class="title">Customer app</span><span class="tag">Live, tap through it</span></div>
+            <div class="cup-stage"><div class="phone"><div class="screen"><iframe src="https://cup-and-go-demo.vercel.app/app" title="Cup and Go mobile app, live web build" loading="lazy" referrerpolicy="no-referrer"></iframe></div></div></div>
+            <div class="demo-foot"><span class="note">The real app’s web build, running live.</span></div>
+          </div>
+          <div data-panel="web" class="demo" hidden>
+            <div class="demo-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">cup-and-go-demo.vercel.app</span></div>
+            <div class="live-frame"><iframe src="https://cup-and-go-demo.vercel.app/" title="Cup and Go website, live" loading="lazy" referrerpolicy="no-referrer"></iframe></div>
+            <div class="demo-foot"><span class="note">The real website, running live.</span><button class="chip" type="button" data-interact>Scroll inside preview</button></div>
+          </div>
         </div>
       </article>
 
@@ -190,10 +207,10 @@
           <h3>Grocery Marketplace</h3>
           <p class="what">Multi-vendor grocery delivery: local supermarkets run their own storefronts, customers browse nearby stores, order and follow the rider on a map.</p>
           <ul class="p-points">
-            <li>Fastify and TypeScript modular monolith with Drizzle ORM over PostgreSQL</li>
-            <li>Transactional outbox feeding Redis Streams, so order events are never lost when a consumer is down</li>
-            <li>Stripe for customer payments and per-store vendor subscriptions, with trials, grace periods and automatic suspension</li>
-            <li>Rider dispatch engine with live GPS over WebSocket; Elasticsearch geo and full-text search kept in sync by the event stream</li>
+            <li>Built solo: a Fastify and TypeScript API of 13 modules and 80+ endpoints on PostgreSQL (Drizzle ORM), a modular monolith ready to split into services</li>
+            <li>Checkout saga (stock reservation, payment authorisation, order creation) with compensation, and a transactional outbox feeding Redis Streams consumer groups</li>
+            <li>Stripe PaymentIntents with server-side price recomputation and idempotent webhooks, plus vendor subscriptions with trials, grace periods and automatic suspension</li>
+            <li>Rider dispatch with live GPS over WebSocket, Elasticsearch geo and full-text search kept in sync by the event stream, Zod validation, RBAC and 44 Vitest tests</li>
           </ul>
           <div class="flow"><span>React</span><span>Fastify API</span><span>Outbox</span><span>Redis Streams</span><span>Postgres, Elasticsearch</span></div>
           <ul class="stack"><li>Fastify</li><li>TypeScript</li><li>Drizzle</li><li>PostgreSQL</li><li>Redis Streams</li><li>Elasticsearch</li><li>Stripe</li></ul>
@@ -216,13 +233,14 @@
           <h3>Rigoo Marine platform</h3>
           <p class="what">A bilingual Arabic and English platform for a Qatar marine-services company: boat owners book service for their vessels, buy parts and browse used boats, while staff work from their own dashboards.</p>
           <ul class="p-points">
-            <li>Sole engineer: 12 Spring Boot services behind Spring Cloud Gateway with Eureka discovery</li>
-            <li>Per-service JWT security, Redis-backed rate limiting, circuit breakers, retries and bulkheads</li>
+            <li>Sole engineer: 12 Spring Boot 3.2 services (about 32,000 lines of Java, 240+ endpoints) behind Spring Cloud Gateway, with six Kafka topics for work orders, shop, delivery and marketplace events</li>
+            <li>Per-service JWT, phone OTP login, Redis-backed rate limiting, and circuit breakers, retries and bulkheads; 200+ automated tests and 73 Flyway migrations</li>
             <li>Stripe Checkout with idempotent webhooks, quotations and PDF invoices</li>
-            <li>React with full RTL and five role-based dashboards: client, technician, team lead, delivery, admin</li>
+            <li>React 18 frontend with full Arabic RTL (about 1,450 translation keys), delivery route maps and five role-based dashboards</li>
+            <li>Runs on Oracle Cloud as 18 containers behind Nginx with TLS and HSTS, GitHub Actions CI/CD, CodeQL scanning and Prometheus metrics</li>
           </ul>
           <div class="flow"><span>React</span><span>Spring Cloud Gateway</span><span>12 services</span><span>PostgreSQL</span></div>
-          <ul class="stack"><li>Spring Boot</li><li>Java 17</li><li>Spring Cloud</li><li>React</li><li>MUI</li><li>Stripe</li><li>Prometheus</li></ul>
+          <ul class="stack"><li>Spring Boot</li><li>Java 17</li><li>Spring Cloud</li><li>Kafka</li><li>React</li><li>MUI</li><li>Stripe</li><li>Oracle Cloud</li></ul>
           <div class="p-links">
             <a class="btn sm primary" href="https://rigoomarine.com" target="_blank" rel="noopener">rigoomarine.com <svg aria-hidden="true"><use href="#i-ext"/></svg></a>
             <a class="btn sm" href="https://rigoo-marine-frontend.vercel.app/" target="_blank" rel="noopener">Preview build</a>
@@ -241,15 +259,15 @@
         <div class="p-info">
           <div class="p-meta"><span class="badge">Sep 2024 to Feb 2025</span><span class="badge">Arab Tunisian Bank</span></div>
           <h3>OCR and fraud detection pipeline</h3>
-          <p class="what">My final-year engineering project at a bank: scanned cheques, bills and IDs are read, scored for fraud and routed through Kafka.</p>
+          <p class="what">Built inside Arab Tunisian Bank’s IT team for my final-year project: scanned cheques, bills and IDs are read, checked for fraud and routed through Kafka instead of being handled by hand.</p>
           <ul class="p-points">
-            <li>Tesseract OCR in French, Arabic and English, with PDFBox document clean-up</li>
-            <li>Fraud scorer returns a 0 to 1 risk score; anything at 0.7 or above goes to the fraud-alerts topic</li>
+            <li>Async document pipeline (Spring WebFlux, PDFBox) with Tesseract OCR in French, Arabic and English, without blocking request threads</li>
+            <li>Python, Flask and OpenCV signature matching returns a 0 to 1 risk score; anything at 0.7 or above goes to the fraud-alerts topic</li>
             <li>Keeps working when scoring is down: OCR results are still published and scored later</li>
             <li>Part of a 9-module Spring Cloud platform with Keycloak SSO, Prometheus, Grafana and Zipkin</li>
           </ul>
           <div class="flow"><span>Upload</span><span>Tesseract OCR</span><span>Fraud scorer</span><span>Kafka topics</span></div>
-          <ul class="stack"><li>Spring Cloud</li><li>Kafka</li><li>Keycloak</li><li>Tesseract</li><li>WebFlux</li><li>MySQL</li></ul>
+          <ul class="stack"><li>Spring Cloud</li><li>Kafka</li><li>Keycloak</li><li>Tesseract</li><li>OpenCV</li><li>Flask</li><li>MySQL</li></ul>
           <div class="p-links">
             <a class="btn sm" href="https://github.com/HamaRigo/realtime-fraud-pipeline" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-gh"/></svg>Code</a>
           </div>
@@ -286,7 +304,7 @@
         <div class="p-info">
           <div class="p-meta"><span class="badge live">Live</span><span class="badge">Apr 2026, Doha</span></div>
           <h3>Rashfa Cafe QR menu</h3>
-          <p class="what">A bilingual digital menu that guests open by scanning a QR code at the table. One self-contained HTML file, no dependencies.</p>
+          <p class="what">A bilingual digital menu that guests open by scanning a QR code at the table. One self-contained HTML file with no dependencies and a reproducible Python build.</p>
           <ul class="p-points">
             <li>Five menu categories priced in QAR, rendered from structured data</li>
             <li>Arabic RTL and English with a one-tap language switch</li>
@@ -331,16 +349,14 @@
     </div>
     <div class="timeline">
       <article class="job">
-        <time>Aug 2025 – Mar 2026</time>
+        <time>Aug 2025 – Present</time>
         <div>
-          <h3>Full Stack Engineering Consultant</h3>
-          <p class="org">Rigoo Marine, Doha (independent)</p>
+          <h3>Independent Full Stack Engineering Consultant</h3>
+          <p class="org">Doha, Qatar</p>
           <ul>
-            <li>Sole engineer on a live bilingual marine-services platform: owned the architecture, a <strong>12-service Spring Cloud backend</strong>, the React frontend and Docker deployment</li>
-            <li>Secured services with per-service JWT and Redis-backed gateway rate limiting</li>
-            <li>Added Prometheus metrics and distributed tracing to find problems quickly</li>
-            <li>Used circuit breaker, retry and bulkhead patterns so failing dependencies degrade gracefully</li>
-            <li>Integrated Stripe Checkout with idempotent webhooks across the parts shop and invoicing</li>
+            <li>Sole engineer on Rigoo Marine, a live bilingual platform for a Qatar marine-services company: architecture, a <strong>12-service Spring Boot backend</strong>, the React frontend, CI/CD and production on Oracle Cloud</li>
+            <li>Built Cup &amp; Go (React Native café ordering app), Grocery Marketplace (multi-vendor delivery) and AI Factory (LLM gateway and encrypted RAG)</li>
+            <li>Delivered a zero-dependency Arabic RTL digital menu for Rashfa Cafe, Doha</li>
           </ul>
         </div>
       </article>
@@ -350,36 +366,35 @@
           <h3>Full Stack Engineer, final-year project</h3>
           <p class="org">Arab Tunisian Bank (ATB)</p>
           <ul>
-            <li>Built a Spring Cloud platform of <strong>9 modules</strong> talking through asynchronous Kafka events</li>
-            <li>Secured the gateway and every service with Keycloak SSO and role-based access (OIDC, JWT)</li>
-            <li>Built multilingual OCR for cheques, bills and IDs, plus a fraud-scoring service flagging risk at 0.7</li>
+            <li>Built a Spring Cloud platform of <strong>9 modules</strong> for bank staff, talking through asynchronous Kafka events and secured with Keycloak SSO and role-based access</li>
+            <li>Delivered client, account and credit management, a credit simulator for seven credit products and a React admin dashboard, in Scrum sprints with a live demo at the final defense</li>
+            <li>Replaced manual handling of cheques, bills and IDs with async multilingual OCR, plus signature-based fraud screening flagging risk at 0.7</li>
             <li>Deployed an 11-service Docker Compose stack with Prometheus, Grafana, Fluentd, Elasticsearch and Zipkin</li>
           </ul>
         </div>
       </article>
       <article class="job">
-        <time>Nov 2021 – Feb 2023</time>
+        <time>Nov 2021 – Sep 2024</time>
         <div>
           <h3>Full Stack Developer, Enterprise Platforms</h3>
           <p class="org">International Systems Engineering (ISE), Tunis</p>
           <ul>
             <li>Built Spring Boot and React systems for banking and services clients, from requirements to production</li>
             <li>Raised REST API throughput past <strong>1,000 requests per second</strong> with query tuning, connection pooling and Redis caching</li>
+            <li>Cut a client platform’s load times by <strong>40%</strong> by fixing backend bottlenecks and oversized bundles</li>
             <li>Rebuilt releases with CI/CD and infrastructure as code: deployments went from <strong>48 hours to 15 minutes</strong></li>
             <li>Designed OAuth2 SSO for 500+ enterprise users, including refresh flows and revocation for client audits</li>
-            <li>Cut a client platform’s load times by <strong>40%</strong> by fixing backend bottlenecks and oversized bundles</li>
           </ul>
         </div>
       </article>
       <article class="job">
         <time>2018 – 2021</time>
         <div>
-          <h3>Telecom Infrastructure and Software Support</h3>
-          <p class="org">Network eXpertise (Orange LTE), FIRSTCOM, Alliance et Performance, Monsef Bey Technology Center</p>
+          <h3>Telecom Infrastructure and Software Support Engineer</h3>
+          <p class="org">Network eXpertise (Orange LTE) and other operators, Tunisia</p>
           <ul>
-            <li>Led LTE/4G deployment and optimisation, including a technician team, across Huawei, Nokia and Ericsson equipment</li>
-            <li>Resolved hardware and software integration issues on IoT deployments</li>
-            <li>Diagnosed enterprise software incidents, automated troubleshooting in Python and ran ERP deployments under SLA</li>
+            <li>Led a field team on LTE/4G deployment and optimisation across Huawei, Ericsson and Nokia equipment</li>
+            <li>Automated incident troubleshooting with Python scripts under SLA</li>
           </ul>
         </div>
       </article>
@@ -395,10 +410,10 @@
       <p>Deepest on the backend, comfortable across the stack, and used to owning a system from design to on-call.</p>
     </div>
     <div class="skills">
-      <div><h4>Backend</h4><ul><li>Java, Spring Boot, Spring Cloud</li><li>Node.js, Fastify, TypeScript</li><li>Python</li><li>Domain-driven design</li><li>REST, WebSockets, SSE</li></ul></div>
-      <div><h4>Data and events</h4><ul><li>Kafka, Redis Streams</li><li>Outbox, event sourcing, sagas</li><li>PostgreSQL, MySQL, MongoDB</li><li>Elasticsearch</li><li>Drizzle ORM, Flyway</li></ul></div>
-      <div><h4>Cloud and security</h4><ul><li>Docker, Kubernetes, AWS</li><li>CI/CD, GitHub Actions</li><li>Keycloak, OAuth2, JWT, SSO</li><li>Prometheus, Grafana, Zipkin</li><li>PCI-DSS (working knowledge)</li></ul></div>
-      <div><h4>Product</h4><ul><li>React, Next.js, React Native</li><li>Stripe payments and subscriptions</li><li>LLM routing and RAG</li><li>Arabic RTL and i18n</li><li>Tesseract OCR, WordPress</li></ul></div>
+      <div><h4>Backend and messaging</h4><ul><li>Java 17, Spring Boot, Spring Cloud, WebFlux</li><li>Node.js, Fastify, TypeScript</li><li>Kafka, Redis Streams, WebSocket, SSE</li><li>Sagas, outbox, circuit breakers</li><li>REST design, OpenAPI</li></ul></div>
+      <div><h4>AI and LLM</h4><ul><li>LLM integration and RAG</li><li>AI gateway and model routing</li><li>OpenAI, Claude, Gemini APIs</li><li>Ollama local models, embeddings</li><li>n8n agents, token cost tracking</li></ul></div>
+      <div><h4>Frontend and data</h4><ul><li>React 18, Next.js, Angular</li><li>React Native (Expo), Tailwind, MUI</li><li>Arabic RTL and i18n</li><li>PostgreSQL, MySQL, MongoDB, Redis</li><li>Elasticsearch, Flyway, Drizzle, JPA</li></ul></div>
+      <div><h4>Security, cloud and DevOps</h4><ul><li>Keycloak, OAuth2, OIDC, JWT, RBAC</li><li>Stripe, PCI-DSS (working knowledge)</li><li>Docker, Kubernetes, AWS, Oracle Cloud</li><li>GitHub Actions, Jenkins, SonarQube, CodeQL</li><li>Prometheus, Grafana, Zipkin, Playwright</li></ul></div>
     </div>
   </div>
 </section>
@@ -406,13 +421,13 @@
 <!-- ============ EDUCATION ============ -->
 <section id="education">
   <div class="wrap">
-    <div class="sec-head"><h2>Education</h2><p>An engineering degree earned at night while working full time.</p></div>
+    <div class="sec-head"><h2>Education</h2><p>An engineering degree earned in a night program while working full time.</p></div>
     <div class="edu">
       <div>
         <h4>Degrees</h4>
         <dl>
-          <div><dt>Engineering degree, Computer Engineering</dt><dd>ESPRIT, 2025. Evening program while employed full time.</dd></div>
-          <div><dt>Bachelor, Computer Science</dt><dd>FST Sidi Bouzid, 2018</dd></div>
+          <div><dt>Engineering degree, Computer Engineering</dt><dd>ESPRIT, Tunisia, 2020 – 2024. Part-time night program while working full time.</dd></div>
+          <div><dt>Bachelor, Computer Science</dt><dd>FST Sidi Bouzid, Tunisia, 2015 – 2018</dd></div>
         </dl>
       </div>
       <div>
@@ -420,7 +435,7 @@
         <dl>
           <div><dt>AWS Certified Developer, Associate</dt></div>
           <div><dt>Oracle Certified Associate, Java SE 8</dt></div>
-          <div><dt>Scrum Foundation Professional</dt></div>
+          <div><dt>Scrum Foundation Professional Certificate (SFPC)</dt></div>
         </dl>
       </div>
       <div>
@@ -447,7 +462,7 @@
     <dl class="contact-grid">
       <div><dt>Phone</dt><dd><a href="tel:+97477704703">+974 7770 4703</a></dd></div>
       <div><dt>Location</dt><dd>Doha, Qatar</dd></div>
-      <div><dt>Visa</dt><dd>Transferable residence permit</dd></div>
+      <div><dt>Visa</dt><dd>Transferable residence permit, available immediately</dd></div>
       <div><dt>Elsewhere</dt><dd><a href="https://linkedin.com/in/mohamed-bouallagui-mb" target="_blank" rel="noopener">LinkedIn</a>, <a href="https://github.com/HamaRigo" target="_blank" rel="noopener">GitHub</a></dd></div>
     </dl>
   </div>
