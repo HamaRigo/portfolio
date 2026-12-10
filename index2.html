@@ -1,298 +1,290 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mohamed Bouallagui — Software Engineer</title>
-<meta name="description" content="Backend & microservices engineer: Kafka, Spring Boot, distributed systems, fintech. Doha, Qatar."/>
-<meta property="og:title" content="Mohamed Bouallagui — Software Engineer"/>
-<meta property="og:image" content="https://hamarigo.github.io/portfolio/assets/preview.png"/>
-<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet"/>
+<meta name="description" content="Mohamed Bouallagui, software engineer in Doha. A one-page summary with live projects and demos.">
+<meta name="theme-color" content="#F1F2F4">
+<script>
+  (function(){try{var t=localStorage.getItem('mb-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
 <style>
-:root{--bg:#fbfaf7;--card:rgba(255,255,255,.72);--ink:#14131a;--mut:#65637a;--line:#e6e3ee;--a:#4f46e5;--b:#ec4899;--c:#f59e0b;--g:linear-gradient(100deg,var(--a),var(--b) 55%,var(--c));--h:'Bricolage Grotesque',sans-serif;--s:'Inter',system-ui,sans-serif;--m:'JetBrains Mono',monospace;--e:cubic-bezier(.2,.8,.2,1)}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--s);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-.w{max-width:1160px;margin:0 auto;padding:0 clamp(20px,5vw,44px)}
-.gt{background:var(--g);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite alternate}
-@keyframes flow{to{background-position:100% 0}}
-.mono{font:500 .72rem var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
-#bar{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--g);transform:scaleX(0);transform-origin:0 0;z-index:99}
-
-nav{position:sticky;top:0;z-index:50;background:rgba(251,250,247,.8);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-nav .w{display:flex;align-items:center;justify-content:space-between;height:66px}
-.logo{font:800 1.2rem var(--h);letter-spacing:-.02em}
-.nl{list-style:none;display:flex;gap:1.9rem;align-items:center}
-.nl a{font-size:.85rem;font-weight:500;color:var(--mut);position:relative;transition:color .2s}
-.nl a:not(.theme-toggle):after{content:'';position:absolute;left:0;bottom:-4px;height:2px;width:100%;background:var(--g);transform:scaleX(0);transform-origin:0 0;transition:transform .35s var(--e)}
-.nl a:hover{color:var(--ink)}.nl a:hover:after{transform:scaleX(1)}
-.theme-toggle-track{position:relative;width:50px;height:26px;border-radius:999px;display:flex;align-items:center;justify-content:space-between;padding:0 6px;background:#fff;border:1px solid var(--line);transition:border-color .25s}
-.theme-toggle:hover .theme-toggle-track{border-color:var(--a)}
-.ttg-icon{width:12px;height:12px;position:relative;z-index:2;transition:opacity .25s}
-.ttg-sun{color:var(--c);opacity:1}.ttg-moon{color:var(--mut);opacity:.35}
-.theme-toggle:hover .ttg-sun{opacity:.35}.theme-toggle:hover .ttg-moon{opacity:1}
-.theme-toggle-thumb{position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:var(--g);transition:transform .4s var(--e);box-shadow:0 2px 8px rgba(79,70,229,.35)}
-.theme-toggle:hover .theme-toggle-thumb{transform:translateX(24px)}
-
-.hero{position:relative;overflow:hidden;padding:clamp(70px,11vw,130px) 0 70px}
-.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;z-index:-1;animation:fl 14s ease-in-out infinite alternate}
-.b1{width:420px;height:420px;background:var(--a);top:-120px;right:-60px}
-.b2{width:340px;height:340px;background:var(--b);top:120px;left:-120px;animation-delay:-5s}
-.b3{width:280px;height:280px;background:var(--c);bottom:-80px;right:25%;animation-delay:-9s;opacity:.35}
-@keyframes fl{to{transform:translate(50px,-40px) scale(1.15)}}
-#spot{position:absolute;inset:0;z-index:-1;background:radial-gradient(500px circle at var(--x,70%) var(--y,30%),rgba(79,70,229,.12),transparent 60%)}
-.pill{display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:.8rem;font-weight:500}
-.pill i{width:8px;height:8px;border-radius:50%;background:#10b981;animation:pu 1.8s infinite}
-@keyframes pu{0%{box-shadow:0 0 0 0 rgba(16,185,129,.6)}100%{box-shadow:0 0 0 9px transparent}}
-h1{font:800 clamp(2.8rem,8.2vw,6.4rem)/1 var(--h);letter-spacing:-.04em;margin:26px 0 20px;max-width:13ch}
-.wd{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
-.wd>span{display:inline-block;transform:translateY(110%);animation:up .9s var(--e) forwards;animation-delay:calc(var(--i)*.09s + .2s)}
-@keyframes up{to{transform:none}}
-.role{font:500 clamp(1.1rem,2.4vw,1.5rem) var(--h);min-height:2rem}
-.role b{color:var(--a)}.role u{display:inline-block;width:2px;height:1.1em;background:var(--b);margin-left:3px;vertical-align:-3px;animation:bl 1s steps(1) infinite}
-@keyframes bl{50%{opacity:0}}
-.lead{max-width:58ch;color:var(--mut);font-size:1.08rem;margin-top:14px}
-.cta{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
-.btn{padding:14px 26px;border-radius:999px;font-weight:600;font-size:.9rem;transition:all .3s var(--e)}
-.btn.p{background:var(--ink);color:#fff;box-shadow:0 10px 24px -10px rgba(20,19,26,.6)}.btn.p:hover{transform:translateY(-3px);background:var(--a)}
-.btn.s{border:1px solid var(--ink)}.btn.s:hover{transform:translateY(-3px);background:#fff}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:64px}
-.st{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;backdrop-filter:blur(8px)}
-.st strong{display:block;font:800 2.5rem/1 var(--h);letter-spacing:-.03em;margin-bottom:6px}
-
-.mq{border-block:1px solid var(--line);overflow:hidden;padding:16px 0;background:#fff}
-.mq div{display:flex;gap:44px;width:max-content;animation:sc 36s linear infinite}
-.mq span{font:700 1rem var(--h);color:var(--mut);white-space:nowrap}.mq span:after{content:'✦';margin-left:44px;color:var(--b)}
-@keyframes sc{to{transform:translateX(-50%)}}
-
-section{padding:96px 0}
-.eye{font:500 .75rem var(--m);letter-spacing:.12em;text-transform:uppercase;color:var(--a);margin-bottom:12px}
-h2{font:800 clamp(2rem,4.6vw,3.3rem)/1.05 var(--h);letter-spacing:-.035em;margin-bottom:44px;max-width:18ch}
-.rv{opacity:0;transform:translateY(34px);transition:opacity .9s var(--e),transform .9s var(--e);transition-delay:calc(var(--d,0)*.08s)}
-.rv.on{opacity:1;transform:none}
-.sk{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.sk>div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;transition:transform .4s var(--e),box-shadow .4s}
-.sk>div:hover{transform:translateY(-6px);box-shadow:0 24px 40px -24px rgba(79,70,229,.45)}
-.sk h3{font:700 1.05rem var(--h);margin-bottom:14px}
-.sk span{display:inline-block;margin:0 6px 7px 0;padding:4px 11px;border-radius:999px;background:#f1effa;font-size:.78rem;font-weight:500;color:#3c3a58;transition:all .25s}
-.sk span:hover{background:var(--a);color:#fff;transform:scale(1.07)}
-
-.tl{position:relative;padding-left:38px}
-.tl:before,.tl i{content:'';position:absolute;left:7px;top:6px;width:2px;bottom:0;background:var(--line)}
-.tl i{background:var(--g);bottom:auto;height:0;transition:height .15s linear}
-.it{position:relative;padding-bottom:40px}
-.it:before{content:'';position:absolute;left:-38px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--line);transition:all .5s var(--e)}
-.it.on:before{border-color:var(--a);background:var(--a);box-shadow:0 0 0 7px rgba(79,70,229,.14)}
-.it h3{font:700 1.4rem/1.25 var(--h);letter-spacing:-.02em}
-.it .co{color:var(--a);font-weight:500;font-size:.9rem;margin:3px 0 10px}
-.it .mono{display:block;margin-bottom:6px}
-.it ul{list-style:none;color:var(--mut);font-size:.95rem}.it li{padding-left:20px;position:relative;margin-top:5px}.it li:before{content:'→';position:absolute;left:0;color:var(--b)}
-
-.fe{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.pc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0;transition:box-shadow .4s;will-change:transform}
-.pc:hover{box-shadow:0 34px 60px -30px rgba(79,70,229,.5)}
-.fr{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
-.fr .bar{display:flex;gap:6px;padding:9px 12px;border-bottom:1px solid var(--line)}.fr .bar i{width:8px;height:8px;border-radius:50%;background:#e0dcec}
-.em{position:relative;aspect-ratio:16/10;overflow:hidden}.em iframe{width:1280px;height:800px;border:0;transform-origin:0 0}
-.pc h3{font:800 1.6rem/1.1 var(--h);letter-spacing:-.03em;padding:0 6px}
-.pc p{color:var(--mut);font-size:.92rem;padding:0 6px}
-.ar{font:500 .7rem/1.55 var(--m);color:var(--mut);margin:0 6px;padding:8px 12px;border-radius:10px;background:#f4f2fb;overflow-wrap:anywhere}
-.tg{display:flex;flex-wrap:wrap;gap:6px;padding:0 6px}.tg span{font:500 .66rem var(--m);padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
-.lk{display:flex;gap:10px;padding:0 6px 6px}
-.lk a{font-size:.8rem;font-weight:600;padding:8px 16px;border-radius:999px;border:1px solid var(--ink);transition:all .25s}.lk a:first-child{background:var(--ink);color:#fff}.lk a:hover{background:var(--a);border-color:var(--a);color:#fff;transform:translateY(-2px)}
-
-.bg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.bg>div{padding:26px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
-.bg h3{font:700 .75rem var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--a);margin-bottom:12px}
-.bg p{color:var(--mut);font-size:.92rem;margin-bottom:8px}.bg b{display:block;color:var(--ink);font-weight:600}
-
-.ct{text-align:center;padding:110px 0}
-.ct h2{margin-inline:auto}
-.mail{font:800 clamp(1.5rem,4.6vw,3.6rem)/1.1 var(--h);letter-spacing:-.03em;overflow-wrap:anywhere;display:inline-block;transition:transform .4s var(--e)}.mail:hover{transform:scale(1.03)}
-.meta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;margin-top:30px;color:var(--mut);font-size:.92rem}.meta a:hover{color:var(--a)}
-footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;color:var(--mut);font-size:.82rem}
-
-.ic{width:15px;height:15px;object-fit:contain;flex:none}
-.sk span,.tg span{display:inline-flex;align-items:center;gap:6px}
-.mq span{display:inline-flex;align-items:center}.mq .ic{width:22px;height:22px;margin-right:9px}
-.lg{overflow:hidden;margin-top:34px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.lgi{display:flex;gap:14px;width:max-content;animation:sc 46s linear infinite reverse}.lg:hover .lgi{animation-play-state:paused}
-.lgi div{display:flex;flex-direction:column;align-items:center;gap:9px;min-width:98px;padding:16px 12px;background:var(--card);border:1px solid var(--line);border-radius:16px;font-size:.72rem;font-weight:600;color:var(--mut);transition:transform .3s var(--e)}
-.lgi div:hover{transform:translateY(-5px);color:var(--ink)}.lgi .ic{width:34px;height:34px}
-.sl-t{display:flex;flex-direction:column;gap:26px}
-.sl-t>.pc{display:grid;grid-template-columns:1.25fr 1fr;column-gap:30px;row-gap:12px;align-content:center;padding:22px}
-.sl-t>.pc .fr{grid-row:1/span 6}
-.sl-t>.pc:nth-child(even){grid-template-columns:1fr 1.25fr}.sl-t>.pc:nth-child(even) .fr{grid-column:2}
-
-.hl{list-style:none;padding:0 6px;color:var(--mut);font-size:.86rem}.hl li{padding-left:18px;position:relative;margin-top:3px}.hl li:before{content:'→';position:absolute;left:0;color:var(--b)}
-.ml{border-top:1px solid var(--line)}
-.mi{border-bottom:1px solid var(--line);transition:background .3s}.mi.open,.mi:hover{background:var(--card)}
-.mh{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:240px 1fr auto;gap:8px 28px;align-items:center;padding:22px 10px}
-.mh:focus-visible{outline:2px solid var(--a);outline-offset:-2px}
-.mt{font:700 1.15rem var(--h)}.md{color:var(--mut);font-size:.9rem}
-.mp{font:600 .8rem var(--s);color:var(--a);display:inline-flex;gap:10px;align-items:center}
-.mp b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px solid var(--a);font-weight:500;transition:transform .45s var(--e),background .3s,color .3s}
-.mi.open .mp b{transform:rotate(45deg);background:var(--a);color:#fff}
-.mb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--e)}.mi.open .mb{grid-template-rows:1fr}
-.mx{overflow:hidden;min-height:0}
-.mxi{display:grid;grid-template-columns:1.3fr 1fr;gap:20px 36px;padding:2px 10px 28px}
-.mxi .tg,.mxi .lk{padding:0}.mxi .lk{margin-top:14px}
-.mxi small{display:block;font:500 .68rem var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--a);margin-bottom:8px}
-button.btn{font:inherit;font-weight:600;border:1px solid var(--ink);cursor:pointer}
-.fl{background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:24px}
-.fh{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px}
-.fn{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:12px;align-items:center}.fn i{font-style:normal;color:var(--mut)}
-.n{padding:18px;border:1px solid var(--line);border-radius:16px;background:#fff;text-align:center;transition:all .4s var(--e)}
-.n b{display:grid;place-items:center;width:30px;height:30px;margin:0 auto 8px;border-radius:9px;background:#f1effa;color:var(--a);font:600 .8rem var(--m)}
-.n h4{font:700 .95rem var(--h)}.n small{color:var(--mut);font:500 .68rem var(--m)}
-.n.on{border-color:var(--a);transform:translateY(-6px);box-shadow:0 18px 30px -18px rgba(79,70,229,.6)}.n.on b{background:var(--a);color:#fff}
-.tm{margin-top:22px;background:#14131a;color:#c9c7dc;border-radius:14px;padding:16px;font:500 .74rem/1.7 var(--m);height:140px;overflow:auto}
-.tm .g{color:#34d399}.tm .y{color:#fbbf24}.tm .b{color:#818cf8}
-.toast{position:fixed;right:20px;bottom:20px;z-index:99;background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font:500 .8rem var(--m);transform:translateY(80px);opacity:0;transition:all .4s var(--e)}.toast.on{transform:none;opacity:1}
-
-.vb{padding:4px 10px 6px}
-.vm{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px}
-.vm>div{padding:12px 18px;border:1px solid var(--line);border-radius:14px;background:#fff}
-.vm strong{display:block;font:800 1.6rem/1.1 var(--h);letter-spacing:-.03em;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
-.vm span{font:500 .66rem var(--m);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
-.vc{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px}
-.vc>div{padding:18px;border-radius:14px;background:#f4f2fb}.vc .va{background:var(--ink)}
-.vc small{display:block;font:500 .68rem var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--a);margin-bottom:6px}.vc .va small{color:#f9a8d4}
-.vc p{font-size:.88rem;color:var(--mut)}.vc .va p{color:#e6e4f2}
-@media(max-width:900px){.vc{grid-template-columns:1fr}.sl-t>.pc,.sl-t>.pc:nth-child(even){grid-template-columns:1fr}.sl-t>.pc .fr,.sl-t>.pc:nth-child(even) .fr{grid-row:auto;grid-column:auto}.mh{grid-template-columns:1fr}.mxi{grid-template-columns:1fr}.fn{grid-template-columns:1fr}.fn i{display:none}.sk,.bg{grid-template-columns:1fr 1fr}.fe{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.nl li:not(:last-child){display:none}}
-@media(max-width:560px){.sk,.bg{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.wd>span{opacity:1;transform:none}}
+  /* Thumbnails for projects that have an in-page demo instead of a live site */
+  .art-cup{ background:#6e8c61; color:#fff; display:flex !important; align-items:center; justify-content:center; gap:22px; }
+  .art-cup svg{ width:72px; height:72px; }
+  .art-cup b{ display:block; font-size:1.6rem; letter-spacing:-.02em; }
+  .art-cup span{ font-family:var(--font-ar); font-size:1.05rem; opacity:.9; }
+  .art-fraud{ padding:26px; display:flex !important; flex-direction:column; justify-content:center; background:linear-gradient(160deg, var(--surface-2), var(--surface)); }
+  .art-fraud .meter{ margin-top:30px; }
+  .hero-short .hero-grid{ align-items:center; }
 </style>
 </head>
 <body>
-<div id="bar"></div>
-<nav><div class="w"><a href="#top" class="logo">Mohamed<span class="gt"> Bouallagui</span></a>
-<ul class="nl"><li><a href="#skills">Expertise</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#flow">Architecture</a></li><li><a href="#contact">Contact</a></li>
-<li><a href="index.html" class="theme-toggle" aria-label="Switch to dark version" title="Switch to dark version"><span class="theme-toggle-track">
-<svg class="ttg-icon ttg-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-<svg class="ttg-icon ttg-moon" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-<span class="theme-toggle-thumb"></span></span></a></li></ul></div></nav>
+<a class="skip" href="#main">Skip to content</a>
 
-<header class="hero" id="top"><div id="spot"></div><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
-<div class="w">
-<span class="pill"><i></i>Available now · Doha, Qatar</span>
-<h1 data-split>Engineering systems that <span class="gt">scale</span> and last.</h1>
-<div class="role">I build <b id="rt"></b><u></u></div>
-<p class="lead">Full-stack engineer with 5+ years across fintech and banking — event-driven backends, secure identity platforms and payment integrations. Transferable residence permit.</p>
-<div class="cta"><a href="#projects" class="btn p">View projects →</a><a href="#contact" class="btn s">Get in touch</a></div>
-<div class="stats">
-<div class="st rv" style="--d:0"><strong data-n="5" data-s="+">0</strong><span class="mono">Years</span></div>
-<div class="st rv" style="--d:1"><strong data-n="12" data-s="">0</strong><span class="mono">Microservices (Rigoo)</span></div>
-<div class="st rv" style="--d:2"><strong data-n="1000" data-s="/s">0</strong><span class="mono">API req/sec</span></div>
-<div class="st rv" style="--d:3"><strong data-n="40" data-s="%">0</strong><span class="mono">Faster loads</span></div>
-</div></div></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-gh" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.3 4.3 18.3 4.6 18.3 4.6c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 8h12l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M4 8h14M8 5h8l1 3H7z"/></symbol>
+</svg>
 
-<div class="mq"><div><span>Spring Boot</span><span>Kafka</span><span>Redis Streams</span><span>Kubernetes</span><span>Keycloak</span><span>PostgreSQL</span><span>Elasticsearch</span><span>React</span><span>Stripe</span><span>Docker</span><span>Spring Boot</span><span>Kafka</span><span>Redis Streams</span><span>Kubernetes</span><span>Keycloak</span><span>PostgreSQL</span><span>Elasticsearch</span><span>React</span><span>Stripe</span><span>Docker</span></div></div>
+<header class="site-head">
+  <div class="wrap">
+    <a class="mark" href="#top"><b>MB</b><span>Mohamed Bouallagui</span></a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="nav" aria-label="Sections">
+      <a href="#work">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+      <a href="index.html">Full portfolio</a>
+    </nav>
+    <div class="head-actions">
+      <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn primary sm" href="#contact">Hire me</a>
+    </div>
+  </div>
+</header>
 
-<section id="skills"><div class="w"><div class="eye rv">01 — Expertise</div><h2 class="rv">Backend depth, full-stack reach.</h2>
-<div class="sk">
-<div class="rv" style="--d:0"><h3>Backend</h3><span>Java</span><span>Spring Boot</span><span>Spring Cloud</span><span>Node.js</span><span>Fastify</span><span>TypeScript</span><span>DDD</span></div>
-<div class="rv" style="--d:1"><h3>Data &amp; events</h3><span>Kafka</span><span>Redis Streams</span><span>Outbox</span><span>Saga</span><span>PostgreSQL</span><span>MongoDB</span><span>Elasticsearch</span></div>
-<div class="rv" style="--d:2"><h3>Cloud &amp; security</h3><span>Docker</span><span>Kubernetes</span><span>AWS</span><span>CI/CD</span><span>Keycloak</span><span>OAuth2</span><span>PCI-DSS (working knowledge)</span><span>Prometheus</span></div>
-<div class="rv" style="--d:3"><h3>Frontend &amp; more</h3><span>React</span><span>Vite</span><span>Stripe</span><span>Tesseract OCR</span><span>Arabic RTL</span><span>WordPress</span></div>
-</div><div class="lg"><div class="lgi" id="lgi"></div></div></div></section>
+<main id="main">
+<section class="hero hero-short" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="who reveal" style="--i:0">
+        <img src="assets/me.png" alt="Portrait of Mohamed Bouallagui" width="52" height="52">
+        <div><strong>Mohamed Bouallagui</strong><span><i class="dot" aria-hidden="true"></i>Software engineer in Doha, available now</span></div>
+      </div>
+      <h1 class="reveal" style="--i:1">Backends that stay up when parts of them don’t.</h1>
+      <p class="lede reveal" style="--i:2">Full-stack engineer with five years in fintech, banking and marketplaces: event-driven backends, secure identity and payments. Transferable residence permit.</p>
+      <div class="cta-row reveal" style="--i:3">
+        <a class="btn primary" href="#work">See projects</a>
+        <a class="btn" href="mailto:mohamed.bouallagui001@gmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg>Email me</a>
+      </div>
+      <dl class="facts reveal" style="--i:4">
+        <div><dt>5+ years</dt><dd>shipping production software</dd></div>
+        <div><dt>12 services</dt><dd>built alone for Rigoo Marine</dd></div>
+        <div><dt>1,000+ req/s</dt><dd>API throughput after tuning</dd></div>
+        <div><dt>40% faster</dt><dd>page loads on a client platform</dd></div>
+      </dl>
+    </div>
 
-<section id="experience" style="background:#fff;border-block:1px solid var(--line)"><div class="w"><div class="eye rv">02 — Experience</div><h2 class="rv">Where I've done the work.</h2>
-<div class="tl" id="tl"><i></i>
-<div class="it"><span class="mono">Aug 2025 — Mar 2026</span><h3>Full Stack Engineering Consultant — Rigoo Marine</h3><div class="co">Independent · Marine services · Doha</div><ul><li>Sole engineer on Rigoo Marine, a live bilingual platform for Qatar — architecture to deployment on a 12-service Spring Cloud backend.</li><li>Per-service JWT security and Redis-backed gateway rate limiting; Prometheus metrics and distributed tracing.</li><li>Circuit breaker, retry and bulkhead patterns so failing dependencies degrade gracefully.</li></ul></div>
-<div class="it"><span class="mono">Sep 2024 — Feb 2025</span><h3>Full Stack Engineer · PFE</h3><div class="co">Arab Tunisian Bank (ATB)</div><ul><li>Spring Cloud platform of 9 modules communicating through asynchronous Kafka events.</li><li>Keycloak SSO and role-based access (OIDC/JWT) across the gateway and every service.</li><li>Multilingual Tesseract OCR pipeline and a fraud-scoring service flagging a 0–1 risk score at 0.7.</li></ul></div>
-<div class="it"><span class="mono">Nov 2021 — Feb 2023</span><h3>Full Stack Developer</h3><div class="co">International Systems Engineering · Tunis</div><ul><li>API throughput past 1,000 req/sec via query tuning, pooling and Redis.</li><li>CI/CD and IaC cut deployments from 48 hours to 15 minutes.</li><li>In-house OAuth2 SSO for 500+ users; WordPress real-estate platform with 360° tours.</li></ul></div>
-<div class="it"><span class="mono">2018 — 2021</span><h3>Telecom &amp; Software Support</h3><div class="co">Orange LTE · FIRSTCOM · Alliance et Performance · Monsef Bey</div><ul><li>Led LTE/4G deployment teams across BTS systems (Huawei, Ericsson, Nokia, NEC), then IoT integration and incident support with Python automation under SLA.</li></ul></div>
-</div></div></section>
+    <div class="demo reveal" style="--i:2" data-demo="trace" aria-label="Interactive request trace">
+      <div class="demo-bar"><span class="title">Trace of one order</span><span class="tag">Interactive</span></div>
+      <div class="demo-body">
+        <div class="trace-head"><strong>POST /orders</strong><span data-total>64 ms</span></div>
+        <div class="spans"></div>
+        <div class="legend"><span><i style="background:var(--sea)"></i>Service</span><span><i style="background:var(--accent)"></i>Database</span><span><i style="background:var(--bad)"></i>Failure</span><span><i style="background:var(--ok)"></i>Recovered</span></div>
+        <p class="trace-msg" aria-live="polite"></p>
+      </div>
+      <div class="demo-foot">
+        <label class="switch"><input type="checkbox" data-fail> Make search fail</label>
+        <button class="chip" type="button" data-replay>Replay</button>
+      </div>
+    </div>
+  </div>
+</section>
 
-<section id="projects"><div class="w"><div class="eye rv">03 — Projects</div><h2 class="rv">Selected work, live.</h2>
-<div class="mono" style="margin:-20px 0 18px">Featured</div>
-<div class="sl"><div class="sl-t" id="slt">
-<article class="pc rv"><div class="fr"><div class="bar"><i></i><i></i><i></i></div><div class="em"><iframe src="https://bakala-shop.vercel.app/" title="Grocery Marketplace — live preview" loading="lazy" referrerpolicy="no-referrer"></iframe></div></div>
-<h3>Grocery Marketplace</h3><p>Multi-vendor delivery marketplace with a transactional outbox, Stripe subscriptions and Elasticsearch search. The retrieval layer is designed as the foundation for a planned LLM agent with RAG.</p>
-<ul class="hl"><li>Rider dispatch engine with live WebSocket GPS tracking</li><li>Elasticsearch geo &amp; full-text search kept in sync via the event stream</li><li>Stripe payments plus per-store vendor subscriptions</li></ul>
-<div class="ar">React → Fastify API → Outbox → Redis Streams → PostgreSQL / Elasticsearch</div>
-<div class="tg"><span>Fastify</span><span>TypeScript</span><span>Drizzle</span><span>Stripe</span></div>
-<div class="lk"><a href="https://bakala-shop.vercel.app/" target="_blank">Live preview ↗</a><a href="https://github.com/HamaRigo/Grocery-marketplace" target="_blank">GitHub</a></div></article>
-<article class="pc rv" style="--d:1"><div class="fr"><div class="bar"><i></i><i></i><i></i></div><div class="em"><iframe src="https://rigoo-marine-frontend.vercel.app/" title="Rigoo Marine — live preview" loading="lazy" referrerpolicy="no-referrer"></iframe></div></div>
-<h3>Rigoo Marine Platform</h3><p>Bilingual Arabic/English (full RTL) platform for a real Qatar company: 12-service Spring Boot backend, Stripe Checkout and five role-based dashboards.</p>
-<ul class="hl"><li>Five role-based dashboards: client, technician, team lead, delivery, admin</li><li>Stripe Checkout with idempotent webhooks, quotations and PDF invoices</li><li>Per-service JWT security and Redis-backed gateway rate limiting</li></ul>
-<div class="ar">React (Vite/MUI) → Spring Cloud Gateway (Eureka) → 12 microservices → PostgreSQL</div>
-<div class="tg"><span>Spring Boot</span><span>Java 17</span><span>React</span><span>Stripe</span></div>
-<div class="lk"><a href="https://rigoo-marine-frontend.vercel.app/" target="_blank">Live preview ↗</a><a href="https://github.com/HamaRigo/rigoo-marine" target="_blank">GitHub</a></div></article>
-<article class="pc rv" style="--d:2"><div class="fr"><div class="bar"><i></i><i></i><i></i></div><div class="em"><iframe src="https://hamarigo.github.io/rashfa-cafe-restaurent-menu/" title="Rashfa Cafe — live preview" loading="lazy" referrerpolicy="no-referrer"></iframe></div></div>
-<h3>Rashfa Cafe — QR Menu</h3><p>Bilingual Arabic RTL / English single-page digital menu reached by QR code, built for a cafe in Doha.</p>
-<ul class="hl"><li>Five menu categories priced in QAR, rendered from structured data</li><li>Arabic/English language toggle</li><li>Story, gallery and visit sections with WhatsApp and Instagram links</li></ul>
-<div class="tg"><span>HTML</span><span>CSS</span><span>Vanilla JS</span><span>Arabic RTL</span></div>
-<div class="lk"><a href="https://hamarigo.github.io/rashfa-cafe-restaurent-menu/" target="_blank">Live preview ↗</a><a href="https://github.com/HamaRigo/rashfa-cafe-restaurent-menu" target="_blank">GitHub</a></div></article>
-</div></div>
-<div class="mono" style="margin:40px 0 14px">More work</div>
-<div class="ml">
-<div class="mi rv" style="--d:0"><button class="mh" aria-expanded="false"><span class="mt">ATB Spring Cloud Platform</span><span class="md">Kafka-driven Spring Cloud platform secured with Keycloak SSO.</span><span class="mp">Details <b>+</b></span></button><div class="mb"><div class="mx"><div class="vb"><div class="vm"><div><strong>9</strong><span>Spring Cloud modules</span></div><div><strong>5</strong><span>Business services</span></div><div><strong>11</strong><span>Docker Compose services</span></div></div><div class="vc"><div><small>Challenge</small><p>A banking platform needed several services to communicate reliably and share one trusted identity layer.</p></div><div><small>Approach</small><p>Gateway, Eureka, Config Server, five business services and a shared library, communicating through asynchronous Kafka events and secured end to end with Keycloak SSO (OIDC/JWT).</p></div><div class="va"><small>Outcome</small><p>Every service sits behind role-based access, and the stack deploys as an 11-service Docker Compose environment with Prometheus, Grafana, Fluentd/Elasticsearch and Zipkin.</p></div></div></div><div class="mxi"><div><small>Highlights</small><ul class="hl" style="padding:0"><li>Keycloak SSO and role-based access on the gateway and every service</li><li>Asynchronous Kafka events between modules</li><li>Spring WebFlux for async processing</li></ul></div><div><small>Stack</small><div class="tg"><span>Keycloak</span><span>Kafka</span><span>Spring Boot</span><span>OAuth2</span></div></div></div></div></div></div>
-<div class="mi rv" style="--d:1"><button class="mh" aria-expanded="false"><span class="mt">OCR &amp; Fraud Detection</span><span class="md">Multilingual OCR and a 0–1 fraud score over Kafka topics.</span><span class="mp">Details <b>+</b></span></button><div class="mb"><div class="mx"><div class="vb"><div class="vm"><div><strong>0–1</strong><span>Fraud risk score</span></div><div><strong>0.7</strong><span>Flag threshold</span></div><div><strong>3</strong><span>OCR languages</span></div></div><div class="vc"><div><small>Challenge</small><p>Cheques, bills and IDs arrive as scanned documents that must be read and risk-checked.</p></div><div><small>Approach</small><p>Operators upload documents for French/Arabic/English Tesseract OCR; a fraud-scoring service returns a 0–1 risk score, flagged at 0.7, and results are stored in MySQL (Flyway).</p></div><div class="va"><small>Outcome</small><p>Results are published to the ocr-results and fraud-alerts Kafka topics, and the pipeline degrades gracefully when scoring or signature-verification services are down.</p></div></div></div><div class="mxi"><div><small>Highlights</small><ul class="hl" style="padding:0"><li>Multilingual Tesseract OCR with PDFBox document normalization</li><li>Fraud-scoring service with a 0.7 flag threshold</li><li>Built as the ATB end-of-studies project</li></ul></div><div><small>Stack</small><div class="tg"><span>Tesseract OCR</span><span>Kafka</span><span>WebFlux</span><span>MySQL</span></div><div class="lk"><a href="https://github.com/HamaRigo/realtime-fraud-pipeline" target="_blank">GitHub ↗</a></div></div></div></div></div></div>
-<div class="mi rv" style="--d:2"><button class="mh" aria-expanded="false"><span class="mt">Real-Estate Platform</span><span class="md">WordPress rental &amp; sales site with 360° virtual tours.</span><span class="mp">Details <b>+</b></span></button><div class="mb"><div class="mx"><div class="vb"><div class="vm"><div><strong>360°</strong><span>Virtual tours</span></div><div><strong>3</strong><span>Property types</span></div><div><strong>Rent + Sale</strong><span>One platform</span></div></div><div class="vc"><div><small>Challenge</small><p>Clients had to travel to every property just to judge it.</p></div><div><small>Approach</small><p>A custom WordPress build for apartments, warehouses and villas, with 360° virtual-tour plugins integrated into each listing.</p></div><div class="va"><small>Value delivered</small><p>Clients can shortlist properties remotely before visiting, and agents run rentals and sales from a single site.</p></div></div></div><div class="mxi"><div><small>Highlights</small><ul class="hl" style="padding:0"><li>Apartments, warehouses and villas — rentals and sales end to end</li><li>360° virtual-tour plugin integration for remote browsing</li><li>Built during my time at ISE</li></ul></div><div><small>Stack</small><div class="tg"><span>WordPress</span></div></div></div></div></div></div>
-<div class="mi rv" style="--d:3"><button class="mh" aria-expanded="false"><span class="mt">Real-Time Chat</span><span class="md">WebSockets with Redis pub/sub fan-out and session recovery.</span><span class="mp">Details <b>+</b></span></button><div class="mb"><div class="mx"><div class="vb"><div class="vm"><div><strong>Multi-node</strong><span>Horizontal fan-out</span></div><div><strong>0</strong><span>Page reloads to recover</span></div><div><strong>Auto</strong><span>Session recovery</span></div></div><div class="vc"><div><small>Challenge</small><p>Single-server WebSocket chat can't scale out, and users lose their session on every network drop.</p></div><div><small>Approach</small><p>A Redis pub/sub layer fans messages out across server nodes, with client-side reconnection and session recovery built in.</p></div><div class="va"><small>Value delivered</small><p>Chat scales across nodes and heals itself after a drop — no reload, no lost messages.</p></div></div></div><div class="mxi"><div><small>Highlights</small><ul class="hl" style="padding:0"><li>Chat built into a Java + TypeScript forum/community app</li><li>Redis pub/sub fans messages out across server nodes</li><li>Automatic reconnection and session recovery after network drops</li></ul></div><div><small>Stack</small><div class="tg"><span>Java</span><span>TypeScript</span><span>Redis</span></div><div class="lk"><a href="https://github.com/HamaRigo/PI_forum-chat" target="_blank">GitHub ↗</a></div></div></div></div></div></div>
-</div></div></section>
+<section id="work" class="band">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Selected projects</h2>
+      <p>Live sites are shown as they run today. The two newest projects are private, so they open as in-browser demos. <a href="index.html#work">Full write-ups are on the main page.</a></p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="thumb"><img class="shot" src="assets/ai-factory-architecture.png" alt="AI Factory architecture diagram" loading="lazy"></div>
+        <div class="card-body">
+          <div class="p-meta" style="margin:0"><span class="badge new">New</span><span class="badge">2026</span></div>
+          <h3>AI Factory</h3>
+          <p>Self-hosted AI router, CRM and encrypted knowledge base. Balances keys across providers, fails over on 429 and charges every token to a client project.</p>
+          <div class="p-links"><button class="btn sm primary" type="button" data-open-demo="dlg-router">See it</button><span class="private-note"><svg aria-hidden="true"><use href="#i-lock"/></svg>Private</span></div>
+        </div>
+      </article>
 
-<section id="flow" style="background:#fff;border-block:1px solid var(--line)"><div class="w"><div class="eye rv">04 — Architecture</div><h2 class="rv">Events that never get lost.</h2>
-<div class="fl rv"><div class="fh"><button class="btn p" id="run">▶ Dispatch an order</button><span class="mono" id="st">Status: ready</span></div>
-<div class="fn"><div class="n" id="n1"><b>1</b><h4>Client request</h4><small>React → Fastify API</small></div><i>→</i><div class="n" id="n2"><b>2</b><h4>Transactional outbox</h4><small>PostgreSQL ACID</small></div><i>→</i><div class="n" id="n3"><b>3</b><h4>Event bus</h4><small>Redis Streams / Kafka</small></div><i>→</i><div class="n" id="n4"><b>4</b><h4>Consumers</h4><small>Search index</small></div></div>
-<div class="tm" id="tlog"><div>// press "Dispatch an order" to watch the event lifecycle</div></div></div></div></section>
+      <article class="card">
+        <div class="thumb"><div class="art art-cup" aria-hidden="true"><svg><use href="#i-cup"/></svg><div><b>Cup &amp; Go</b><span>اطلب واستلم</span></div></div></div>
+        <div class="card-body">
+          <div class="p-meta" style="margin:0"><span class="badge new">New</span><span class="badge">In progress</span></div>
+          <h3>Cup &amp; Go</h3>
+          <p>Café ordering app in English and Arabic: React Native app, React website with a barista board, and a Fastify API with curbside check-in and rewards.</p>
+          <div class="p-links"><button class="btn sm primary" type="button" data-open-demo="dlg-cup">Try the app</button><span class="private-note"><svg aria-hidden="true"><use href="#i-lock"/></svg>Private</span></div>
+        </div>
+      </article>
 
-<section id="education" style="padding-top:0"><div class="w"><div class="bg">
-<div class="rv"><h3>Education</h3><p><b>Engineering Degree, Computer Eng.</b>ESPRIT · 2025 · night/part-time program while working full-time</p><p><b>Bachelor, Computer Science</b>FST Sidi Bouzid · 2018</p></div>
-<div class="rv" style="--d:1"><h3>Certifications</h3><p><b>AWS Certified Developer</b>Associate</p><p><b>Oracle Certified Associate</b>Java SE 8</p><p><b>Scrum Foundation</b>Professional</p></div>
-<div class="rv" style="--d:2"><h3>Languages</h3><p><b>Arabic</b>Native</p><p><b>English</b>Professional (C1)</p><p><b>French</b>Professional (C1)</p></div>
-</div></div></section>
+      <article class="card">
+        <div class="thumb"><iframe src="https://bakala-shop.vercel.app/" title="Grocery Marketplace live site" loading="lazy" referrerpolicy="no-referrer" tabindex="-1"></iframe></div>
+        <div class="card-body">
+          <div class="p-meta" style="margin:0"><span class="badge live">Live</span></div>
+          <h3>Grocery Marketplace</h3>
+          <p>Multi-vendor delivery with a transactional outbox on Redis Streams, Stripe vendor subscriptions and live rider tracking.</p>
+          <div class="p-links"><a class="btn sm primary" href="https://bakala-shop.vercel.app/" target="_blank" rel="noopener">Open site <svg aria-hidden="true"><use href="#i-ext"/></svg></a><a class="btn sm" href="https://github.com/HamaRigo/Grocery-marketplace" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-gh"/></svg>Code</a></div>
+        </div>
+      </article>
 
-<section class="ct" id="contact"><div class="w"><div class="eye rv">05 — Contact</div><h2 class="rv">Let's build something reliable.</h2>
-<a class="mail gt rv" href="mailto:mohamed.bouallagui001@gmail.com">mohamed.bouallagui001@gmail.com</a>
-<div class="meta rv"><span>+974 77 704 703</span><span>Doha · Transferable permit</span><a href="https://linkedin.com/in/mohamed-bouallagui-mb" target="_blank">LinkedIn ↗</a><a href="https://github.com/HamaRigo" target="_blank">GitHub ↗</a></div><div class="cta rv" style="justify-content:center"><button class="btn s" id="cp">Copy email</button><a class="btn p" href="tel:+97477704703">Call +974 77 704 703</a></div><p class="mono rv" style="margin-top:28px">Supporting Qatar National Vision 2030 — fintech &amp; digital infrastructure</p></div></section>
-<div class="toast" id="toast">Email copied ✓</div>
-<footer>© 2026 Mohamed Bouallagui · Software Engineer · Doha, Qatar</footer>
+      <article class="card">
+        <div class="thumb"><iframe src="https://rigoo-marine-frontend.vercel.app/" title="Rigoo Marine live site" loading="lazy" referrerpolicy="no-referrer" tabindex="-1"></iframe></div>
+        <div class="card-body">
+          <div class="p-meta" style="margin:0"><span class="badge live">Live</span></div>
+          <h3>Rigoo Marine</h3>
+          <p>Bilingual marine-services platform for a Qatar company: 12 Spring Boot services, Stripe Checkout and five role-based dashboards.</p>
+          <div class="p-links"><a class="btn sm primary" href="https://rigoomarine.com" target="_blank" rel="noopener">rigoomarine.com <svg aria-hidden="true"><use href="#i-ext"/></svg></a><a class="btn sm" href="https://github.com/HamaRigo/rigoo-marine" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-gh"/></svg>Code</a></div>
+        </div>
+      </article>
 
-<script>
-const $=(s,c=document)=>[...c.querySelectorAll(s)];
-// split headline into animated words
-$('[data-split]').forEach(h=>{let i=0;const walk=n=>[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t.trim()){f.append(t);return}const w=document.createElement('span');w.className='wd';w.innerHTML='<span style="--i:'+i++ +'">'+t+'</span>';f.append(w)});c.replaceWith(f)}else walk(c)});walk(h)});
-// reveal + counters + timeline dots
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('on');io.unobserve(t);
- $('[data-n]',t).concat(t.dataset.n?[t]:[]).forEach(el=>{const n=+el.dataset.n,s=el.dataset.s||'',st=performance.now();(function f(now){const p=Math.min((now-st)/1400,1),v=Math.round(n*(1-Math.pow(1-p,3)));el.textContent=v+s;if(p<1)requestAnimationFrame(f)})(st)})}),{threshold:.15});
-$('.rv,.it').forEach(el=>io.observe(el));
-// role typer
-const R=['distributed systems','event-driven microservices','secure identity platforms','payment & marketplace platforms'],rt=document.getElementById('rt');let ri=0,ci=0,del=0;
-(function ty(){const w=R[ri];ci+=del?-1:1;rt.textContent=w.slice(0,ci);let d=del?35:70;if(!del&&ci===w.length){del=1;d=1500}else if(del&&ci===0){del=0;ri=(ri+1)%R.length;d=300}setTimeout(ty,d)})();
-// scroll: progress bar + timeline line
-const bar=document.getElementById('bar'),tl=document.getElementById('tl'),line=tl.querySelector('i');
-function sc(){const h=document.documentElement;bar.style.transform='scaleX('+h.scrollTop/(h.scrollHeight-h.clientHeight)+')';const r=tl.getBoundingClientRect();line.style.height=Math.max(0,Math.min(r.height,innerHeight*.6-r.top))+'px'}
-addEventListener('scroll',sc,{passive:true});sc();
-// hero spotlight
-const hero=document.querySelector('.hero'),sp=document.getElementById('spot');
-hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();sp.style.setProperty('--x',e.clientX-r.left+'px');sp.style.setProperty('--y',e.clientY-r.top+'px')});
+      <article class="card">
+        <div class="thumb"><div class="art art-fraud" aria-hidden="true">
+          <strong>Altered cheque</strong><span class="muted small">Risk score 0.86, sent to fraud-alerts</span>
+          <div class="meter" style="--v:.86"><span class="th">Flag at 0.7</span><span class="needle"></span></div>
+        </div></div>
+        <div class="card-body">
+          <div class="p-meta" style="margin:0"><span class="badge">Arab Tunisian Bank</span></div>
+          <h3>OCR and fraud detection</h3>
+          <p>Reads cheques, bills and IDs in three languages, scores fraud risk and routes results through Kafka, even when scoring is down.</p>
+          <div class="p-links"><button class="btn sm primary" type="button" data-open-demo="dlg-fraud">Try the demo</button><a class="btn sm" href="https://github.com/HamaRigo/realtime-fraud-pipeline" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-gh"/></svg>Code</a></div>
+        </div>
+      </article>
 
-// technology icons
-const D='https://cdn.jsdelivr.net/gh/devicons/devicon/icons/',M={'java':'java','java 17':'java','spring boot':'spring','spring cloud':'spring','node.js':'nodejs','fastify':'fastify','typescript':'typescript','kafka':'apachekafka','redis':'redis','redis streams':'redis','postgresql':'postgresql','mongodb':'mongodb','elasticsearch':'elasticsearch','docker':'docker','kubernetes':'kubernetes','aws':'amazonwebservices','keycloak':'keycloak','prometheus':'prometheus','react':'react','vite':'vitejs','wordpress':'wordpress','mysql':'mysql','stripe':'@stripe','drizzle':'@drizzle/111'};
-function ic(l){const v=M[l.trim().toLowerCase()];if(!v)return;const i=document.createElement('img');i.className='ic';i.alt='';i.loading='lazy';if(v[0]==='@'){i.src='https://cdn.simpleicons.org/'+v.slice(1);i.onerror=()=>i.remove()}else{const o=['original','plain','original-wordmark','plain-wordmark'];let n=0;const set=()=>i.src=D+v+'/'+v+'-'+o[n]+'.svg';i.onerror=()=>++n<o.length?set():i.remove();set()}return i}
-const LG=['Java','Spring Boot','Node.js','TypeScript','Kafka','Redis','PostgreSQL','MongoDB','Elasticsearch','Docker','Kubernetes','AWS','React','Vite','Stripe','Prometheus','Keycloak','WordPress'];
-const lgi=document.getElementById('lgi');LG.concat(LG).forEach(n=>{const d=document.createElement('div'),i=ic(n);if(i)d.append(i);d.append(n);lgi.append(d)});
-$('.sk span,.mq span,.tg span').forEach(e=>{const i=ic(e.textContent);if(i)e.prepend(i)});
+      <article class="card">
+        <div class="thumb"><iframe src="https://hamarigo.github.io/rashfa-cafe-restaurent-menu/" title="Rashfa Cafe menu live site" loading="lazy" referrerpolicy="no-referrer" tabindex="-1"></iframe></div>
+        <div class="card-body">
+          <div class="p-meta" style="margin:0"><span class="badge live">Live</span></div>
+          <h3>Rashfa Cafe QR menu</h3>
+          <p>Bilingual Arabic and English menu that guests open from a QR code. One self-contained file, no dependencies.</p>
+          <div class="p-links"><a class="btn sm primary" href="https://hamarigo.github.io/rashfa-cafe-restaurent-menu/" target="_blank" rel="noopener">Open menu <svg aria-hidden="true"><use href="#i-ext"/></svg></a><a class="btn sm" href="https://github.com/HamaRigo/rashfa-cafe-restaurent-menu" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-gh"/></svg>Code</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
 
-// more-work accordion
-$('.mh').forEach(b=>b.addEventListener('click',()=>{const i=b.parentElement,o=i.classList.toggle('open');b.setAttribute('aria-expanded',o)}));
-// event-flow simulator
-const tlog=document.getElementById('tlog'),stt=document.getElementById('st');let busy=0;
-function lg(m,c){const d=document.createElement('div');d.className=c;d.textContent='['+new Date().toTimeString().slice(0,8)+'] '+m;tlog.append(d);tlog.scrollTop=tlog.scrollHeight}
-document.getElementById('run').onclick=()=>{if(busy)return;busy=1;tlog.innerHTML='';stt.textContent='Status: running…';
- const S=[[1,'POST /orders/checkout received at Fastify API','b'],[2,'Atomic transaction: order + outbox row committed to PostgreSQL','y'],[3,'Outbox poller published "order.created" to the Redis Stream','b'],[4,'Elasticsearch search projection updated from the stream ✓','g']],on=k=>[1,2,3,4].forEach(n=>document.getElementById('n'+n).classList.toggle('on',n===k));
- S.forEach((x,i)=>setTimeout(()=>{on(x[0]);lg(x[1],x[2])},i*1100));setTimeout(()=>{on(0);stt.textContent='Status: complete ✓';busy=0},S.length*1100+300)};
-// copy email
-document.getElementById('cp').onclick=()=>{const t=document.getElementById('toast');(navigator.clipboard?navigator.clipboard.writeText('mohamed.bouallagui001@gmail.com'):Promise.reject()).catch(()=>{}).finally(()=>{t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)})};
-// 3D tilt on project cards
-$('.tilt').forEach(c=>{c.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transition='box-shadow .4s';c.style.transform='perspective(1000px) rotateY('+x*6+'deg) rotateX('+-y*6+'deg) translateY(-4px)'});c.addEventListener('pointerleave',()=>{c.style.transition='transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .4s';c.style.transform=''})});
-// scale live previews to card width
-$('.em').forEach(b=>{const f=b.querySelector('iframe'),fit=()=>f.style.transform='scale('+b.clientWidth/1280+')';fit();new ResizeObserver(fit).observe(b)});
-</script>
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head"><h2>Experience</h2><p>Engineering degree from ESPRIT (2025), AWS Certified Developer Associate, Oracle Java SE 8. Arabic native, English and French C1.</p></div>
+    <div class="jobs-compact timeline">
+      <article class="job"><time>Aug 2025 – Mar 2026</time><div><h3>Full Stack Engineering Consultant</h3><p class="org" style="margin-bottom:8px">Rigoo Marine, Doha</p><p class="muted">Sole engineer on a 12-service Spring Cloud platform with JWT security, rate limiting, tracing and Stripe.</p></div></article>
+      <article class="job"><time>Sep 2024 – Feb 2025</time><div><h3>Full Stack Engineer</h3><p class="org" style="margin-bottom:8px">Arab Tunisian Bank</p><p class="muted">Kafka-driven Spring Cloud platform with Keycloak SSO, multilingual OCR and fraud scoring.</p></div></article>
+      <article class="job"><time>Nov 2021 – Feb 2023</time><div><h3>Full Stack Developer</h3><p class="org" style="margin-bottom:8px">International Systems Engineering, Tunis</p><p class="muted">1,000+ req/s APIs, deployments cut from 48 hours to 15 minutes, OAuth2 SSO for 500+ users.</p></div></article>
+      <article class="job"><time>2018 – 2021</time><div><h3>Telecom and Software Support</h3><p class="org" style="margin-bottom:8px">Orange LTE, FIRSTCOM and others</p><p class="muted">LTE/4G deployment teams, IoT integration and incident support with Python automation under SLA.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact band">
+  <div class="wrap">
+    <h2>Need a backend that holds up? Let’s talk.</h2>
+    <div class="mail">
+      <a href="mailto:mohamed.bouallagui001@gmail.com">mohamed.bouallagui001@gmail.com</a>
+      <button class="btn sm" type="button" data-copy="mohamed.bouallagui001@gmail.com">Copy</button>
+    </div>
+    <dl class="contact-grid">
+      <div><dt>Phone</dt><dd><a href="tel:+97477704703">+974 7770 4703</a></dd></div>
+      <div><dt>Location</dt><dd>Doha, Qatar</dd></div>
+      <div><dt>Visa</dt><dd>Transferable residence permit</dd></div>
+      <div><dt>Elsewhere</dt><dd><a href="https://linkedin.com/in/mohamed-bouallagui-mb" target="_blank" rel="noopener">LinkedIn</a>, <a href="https://github.com/HamaRigo" target="_blank" rel="noopener">GitHub</a></dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer class="wrap foot">
+  <span>© 2026 Mohamed Bouallagui</span>
+  <a href="index.html">Full portfolio</a>
+</footer>
+<div class="copied" role="status">Email copied</div>
+
+<!-- ============ Demo dialogs ============ -->
+<dialog class="demo-dialog" id="dlg-router" aria-label="AI Factory architecture and router demo">
+  <div class="tabbed">
+  <div class="tabs" role="tablist" aria-label="AI Factory views">
+    <button class="tab" role="tab" data-tab="arch" aria-selected="true">Architecture</button>
+    <button class="tab" role="tab" data-tab="try" aria-selected="false">Try the router</button>
+    <button class="x" type="button" data-close aria-label="Close"><svg width="16" height="16"><use href="#i-x"/></svg></button>
+  </div>
+  <div data-panel="arch" class="demo"><figure class="arch"><a href="assets/ai-factory-architecture.png" target="_blank" rel="noopener"><img src="assets/ai-factory-architecture.png" alt="AI Factory architecture: client apps, n8n agents and a Next.js dashboard call one OpenAI-compatible gateway with smart routing, automatic failover, cost tracking and PII redaction, which serves Claude, OpenAI, Gemini, DeepSeek and local Ollama models, alongside a private encrypted RAG knowledge base and a tamper-evident audit log" loading="lazy" width="1200" height="1200"></a></figure></div>
+  <div data-panel="try" hidden>
+  <div class="demo" data-demo="router">
+    <div class="demo-bar"><span class="title">AI Router</span><span class="tag">Simulated demo</span></div>
+    <div class="demo-body">
+      <div class="rt-grid">
+        <div>
+          <div class="rt-label">Model alias</div>
+          <div class="rt-row">
+            <button class="chip" data-alias="fast" aria-pressed="false">fast</button>
+            <button class="chip" data-alias="smart" aria-pressed="true">smart</button>
+            <button class="chip" data-alias="creative" aria-pressed="false">creative</button>
+            <button class="chip" data-alias="local" aria-pressed="false">local</button>
+          </div>
+          <div class="rt-label">Client project</div>
+          <div class="rt-row">
+            <button class="chip" data-project="clinic-assistant" aria-pressed="false">clinic-assistant</button>
+            <button class="chip" data-project="shop-support" aria-pressed="true">shop-support</button>
+            <button class="chip" data-project="kb-private" aria-pressed="false">kb-private</button>
+          </div>
+        </div>
+        <div><div class="rt-label">Key pool</div><div class="pool"></div></div>
+      </div>
+      <div class="rt-log" aria-live="polite"></div>
+      <div class="rt-label" style="margin-top:16px;margin-bottom:0">Tokens per project</div>
+      <div class="usage"></div>
+    </div>
+    <div class="demo-foot">
+      <label class="switch"><input type="checkbox" data-429> Next key returns 429</label>
+      <label class="switch"><input type="checkbox" data-private> Private mode</label>
+      <button class="chip go" type="button" data-send style="margin-left:auto">Send request</button>
+    </div>
+  </div>
+  </div>
+  </div>
+</dialog>
+
+<dialog class="demo-dialog" id="dlg-cup" aria-label="Cup and Go app demo" style="width:min(420px, calc(100% - 24px))">
+  <div class="demo">
+    <div class="demo-bar"><span class="title">Cup &amp; Go customer app</span><button class="x" type="button" data-close aria-label="Close demo"><svg width="16" height="16"><use href="#i-x"/></svg></button></div>
+    <div class="cup-stage" data-demo="cup"><div class="phone"><div class="screen"></div></div></div>
+    <div class="demo-foot"><span class="note">Order a drink, wait for “Ready”, then check in. Try Arabic too.</span></div>
+  </div>
+</dialog>
+
+<dialog class="demo-dialog" id="dlg-fraud" aria-label="Fraud detection demo">
+  <div class="demo" data-demo="fraud">
+    <div class="demo-bar"><span class="title">Document check</span><span class="tag">Simulated demo</span><button class="x" type="button" data-close aria-label="Close demo"><svg width="16" height="16"><use href="#i-x"/></svg></button></div>
+    <div class="demo-body">
+      <div class="rt-label">Choose a document</div>
+      <div class="rt-row">
+        <button class="chip" data-doc="cheque" aria-pressed="true">Cheque</button>
+        <button class="chip" data-doc="bill" aria-pressed="false">Utility bill</button>
+        <button class="chip" data-doc="id" aria-pressed="false">National ID</button>
+        <button class="chip" data-doc="altered" aria-pressed="false">Altered cheque</button>
+      </div>
+      <div class="fr-steps">
+        <div><b>Upload</b>Operator sends the scan</div>
+        <div><b>OCR</b>Text and language</div>
+        <div><b>Score</b>Risk from 0 to 1</div>
+        <div><b>Publish</b>Kafka topic</div>
+      </div>
+      <div class="meter"><span class="th">Flag at 0.7</span><span class="needle"></span></div>
+      <div class="meter-scale"><span>0</span><span>0.5</span><span>1</span></div>
+      <div class="fr-out" aria-live="polite">Pick a document and run the check.</div>
+    </div>
+    <div class="demo-foot">
+      <label class="switch"><input type="checkbox" data-down> Scoring service down</label>
+      <button class="chip go" type="button" data-run style="margin-left:auto">Run check</button>
+    </div>
+  </div>
+</dialog>
+
+<script src="assets/site.js"></script>
 </body>
 </html>
